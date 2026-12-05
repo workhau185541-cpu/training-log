@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Training Log｜第一次使用</title>
+<title>Training Log｜重訓紀錄</title>
 <meta name="description" content="重訓紀錄 App。紀錄只存在你自己的 Google 雲端硬碟，只有你看得到。">
 <!-- 分享預覽（LINE、Messenger 等）：沒有這些時會抓頁面裡的文字（包含隱藏的提示框） -->
 <meta property="og:type" content="website">
@@ -27,187 +27,199 @@
     }
   })();
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Cormorant+Garamond:ital,wght@0,700;1,500&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#121318;--card:#1b1d24;--line:#2a2d36;--ink:#efe6d4;--dust:#9c958a;--gold:#c8a35d;--on-gold:#16130c}
-  @media (prefers-color-scheme: light){:root{--bg:#f6f2ea;--card:#fffdf8;--line:#e4dccd;--ink:#1f1d1a;--dust:#736d63;--gold:#9c7630;--on-gold:#fffdf8}}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%}
-  main{max-width:440px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
-  header{text-align:center;margin-bottom:26px}
-  header img{width:84px;height:84px;border-radius:19px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
-  h1{font-size:27px;margin:14px 0 2px;letter-spacing:.02em}
-  .sub{margin:0;color:var(--dust);font-size:15px}
-  .note{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:14px 16px;margin-bottom:18px;font-size:15px}
-  .note p{margin:0 0 10px}
-  ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
-  ol.steps>li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 16px 58px;margin-bottom:12px}
-  ol.steps>li::before{content:counter(s);position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
-  h2{font-size:17px;margin:0 0 4px}
-  h3{font-size:19px;margin:30px 0 10px}
-  .steps p{margin:0;color:var(--dust);font-size:15px}
-  .steps p+p{margin-top:6px}
-  b{color:var(--ink);font-weight:600}
-  .btn{display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:var(--gold);color:var(--on-gold);font:inherit;font-weight:700;font-size:17px;text-align:center;text-decoration:none;cursor:pointer}
-  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);font-size:15px;padding:11px}
-  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px;font-size:15px}
-  summary{cursor:pointer;font-weight:600}
-  details p{margin:8px 0 0;color:var(--dust)}
-  .url{word-break:break-all;color:var(--ink);font-size:14px}
-  ol.mini{margin:0 0 4px;padding-inline-start:20px;color:var(--dust)}
-  ol.mini li+li{margin-top:4px}
-  .lead{margin:0 0 12px;color:var(--dust);font-size:15px}
-  .after{margin:12px 0 0;color:var(--dust);font-size:15px}
-  details ul{margin:8px 0 0;padding-inline-start:20px;color:var(--dust)}
-  details li+li{margin-top:4px}
-  /* 「你會看到／你要按」：窄螢幕放不下就改成上下排 */
-  table.flow{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px;table-layout:fixed}
-  .flow th,.flow td{padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
-  .flow th{color:var(--dust);font-weight:600;font-size:13px;border-bottom:1px solid var(--line)}
-  .flow th:first-child,.flow td:first-child{width:56%}
-  .flow tr+tr td{border-top:1px solid var(--line)}
-  .flow td:first-child{color:var(--dust)}
-  @media (max-width:359px){
-    .flow thead{display:none}
-    .flow,.flow tbody,.flow tr,.flow td{display:block;width:auto!important}
-    .flow tr+tr{border-top:1px solid var(--line)}
-    .flow tr+tr td{border-top:0}
-    .flow td{padding:2px 12px}
-    .flow tr td:first-child{padding-top:10px}
-    .flow tr td:last-child{padding-bottom:10px}
-    .flow td::before{content:attr(data-h)"：";color:var(--dust);font-size:13px}
-  }
-  section>h3:first-child{margin-top:0}
-  [hidden]{display:none!important}
+:root{--bg:#121318;--card:#1b1d24;--card2:#23262e;--line:#2c2f38;--ink:#efe6d4;--dust:#9c958a;--gold:#c8a35d;--gold-ink:#c8a35d;--on-gold:#16130c;--wash:rgba(200,163,93,.12);
+ --serif:'Noto Serif TC','Songti TC',serif;--display:'Cormorant Garamond',Georgia,serif;--num:'Barlow Condensed','Arial Narrow',sans-serif}
+@media (prefers-color-scheme: light){:root{--bg:#f6f2ea;--card:#fffdf8;--card2:#efe9dd;--line:#e4dccd;--ink:#1f1d1a;--dust:#6e685e;--gold:#9c7630;--gold-ink:#806127;--on-gold:#fffdf8;--wash:rgba(156,118,48,.1)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:440px;margin:0 auto;padding:calc(36px + env(safe-area-inset-top)) 20px calc(48px + env(safe-area-inset-bottom))}
+/* 開頭 */
+.hero{text-align:center}
+.hero img{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.hero h1{margin:18px 0 6px;font:700 38px/1.1 var(--display);letter-spacing:.02em}
+.hero .tag{margin:0;font-size:17px;color:var(--ink)}
+.hero .sub{margin:6px 0 0;font-size:14px;color:var(--dust)}
+.chips{display:flex;justify-content:center;gap:6px;margin:16px 0 0;flex-wrap:wrap}
+.chips span{font-size:13px;padding:4px 11px;border-radius:999px;background:var(--card2);color:var(--ink)}
+.need{margin:18px 0 0;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--dust);text-align:center}
+.need b{color:var(--ink);font-weight:600}
+/* 狀況提醒 */
+.alert{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:var(--wash);font-size:15px}
+.alert b{display:block;margin-bottom:4px}
+.alert p{margin:0;color:var(--dust)}
+.ghost{display:block;width:100%;margin-top:12px;height:44px;border:1px solid var(--gold);border-radius:12px;background:none;color:var(--gold-ink);font:600 15px inherit}
+/* 段落 */
+h2{margin:40px 0 4px;font:800 22px/1.3 var(--serif)}
+h2+.lead{margin:0 0 14px;color:var(--dust);font-size:14px}
+/* 安裝步驟 */
+.step{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0;padding-top:4px}
+.step .no{font:600 34px/1 var(--num);color:var(--gold-ink)}
+.step h3{margin:2px 0 4px;font-size:17px}
+.step p{margin:0;color:var(--dust);font-size:15px}
+.step p b{color:var(--ink);font-weight:600}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;height:52px;margin-top:12px;border-radius:14px;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:17px;text-decoration:none}
+/* 小示意 */
+.mock{margin-top:10px;border-radius:12px;background:var(--card);border:1px solid var(--line);overflow:hidden;font-size:14px}
+.mock .row{display:flex;align-items:center;gap:10px;padding:11px 14px}
+.mock .row+.row{border-top:1px solid var(--line)}
+.mock .row .ic{width:28px;height:28px;border-radius:7px;background:#8e8e93;display:grid;place-items:center;color:#fff;font-size:15px}
+.mock .row .chev{margin-left:auto;color:var(--dust)}
+.mock .row.hl{background:var(--wash)}
+.mock .btnrow{display:flex;justify-content:flex-end;padding:10px 14px;color:#0a84ff;font-weight:600}
+.mock.icon{display:flex;align-items:center;gap:14px;padding:12px 14px}
+.mock.icon img{width:52px;height:52px;border-radius:12px}
+.mock.icon small{display:block;color:var(--dust)}
+/* 第一次打開 */
+.flow{border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.flow .f{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:12px 14px}
+.flow .f+.f{border-top:1px solid var(--line)}
+.flow .f i{font:600 18px/1.3 var(--num);color:var(--dust);font-style:normal}
+.flow .f .see{font-size:14px;color:var(--dust)}
+.flow .f .tap{margin-top:4px;font-size:15px}
+.flow .f .tap code{font:600 13px -apple-system,sans-serif;padding:3px 8px;border-radius:6px;background:#1a73e8;color:#fff;letter-spacing:.02em}
+.flow .f .tap em{font-style:normal;color:var(--dust)}
+.after{margin:10px 0 0;color:var(--dust);font-size:14px}
+/* 功能 */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat div{padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.feat svg{width:26px;height:26px;stroke:var(--gold-ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{margin:8px 0 2px;font-size:15px}
+.feat p{margin:0;font-size:13px;color:var(--dust);line-height:1.5}
+/* 安全 */
+.safe{padding:6px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.safe .s{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:10px 0}
+.safe .s+.s{border-top:1px solid var(--line)}
+.safe .s svg{width:20px;height:20px;margin-top:2px;stroke:var(--gold-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.safe .s b{display:block;font-size:15px;font-weight:600}
+.safe .s span{font-size:14px;color:var(--dust)}
+/* 問答 */
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:52px;cursor:pointer;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border-right:1.6px solid var(--dust);border-bottom:1.6px solid var(--dust);transform:rotate(45deg) translateY(-3px);transition:transform .2s;flex:none;margin-left:12px}
+details[open] summary::after{transform:rotate(225deg) translate(-2px,0)}
+details p,details ul{margin:0 0 14px;color:var(--dust);font-size:15px}
+details ul{padding-inline-start:20px}
+details li+li{margin-top:4px}
+footer{margin:40px 0 0;text-align:center;font-size:13px;color:var(--dust)}
+footer i{font-family:var(--display);font-size:15px;font-style:italic}
+
+/* iPhone 設定的示意（照 iOS 樣子簡化畫） */
+.ios{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ios>div{border-radius:14px;padding:10px 8px;background:#f2f2f7;color:#000;font-size:12px}
+.ios-card{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:9px 10px}
+.ios-card+.ios-card{margin-top:6px}
+.ios-card .cv{margin-left:auto;color:#c4c4c7;font-size:14px}
+.ios-card.acc .av{width:22px;height:22px;border-radius:50%;background:#a3a7b0;flex:none}
+.ios-card.acc .ln{display:flex;flex-direction:column;gap:4px;flex:1}
+.ios-card.acc .ln i{height:5px;width:60%;border-radius:3px;background:#c7c7cc}
+.ios-card.acc .ln i.s{width:85%;opacity:.6}
+.ios-card.hl{box-shadow:0 0 0 2px var(--gold);font-weight:600}
+.ios-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ios-bar .xb{width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:10px}
+.ios-bar b{font-size:11px}
+.ios-bar .ib{padding:4px 9px;border-radius:999px;background:#0a84ff;color:#fff;font-weight:700;font-size:11px;box-shadow:0 0 0 2px var(--gold)}
+.ios-card.prof .gear{width:24px;height:24px;border-radius:6px;background:#8e8e93;display:grid;place-items:center;flex:none}
+.gear svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.6}
+
+/* 第一次打開：Google 畫面的簡化示意 */
+.gflow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gs p{margin:6px 0 0;font-size:13px;color:var(--dust);line-height:1.4}
+.gs p i{font:600 15px var(--num);font-style:normal;color:var(--gold-ink);margin-right:4px}
+.gs p b{color:var(--ink);font-weight:600}
+.scr{height:170px;border-radius:12px;background:#f1f1f1;display:flex;align-items:center;justify-content:center;padding:6px;overflow:hidden;color:#202124}
+.scr.wh{background:#fff;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:12px 8px}
+.dlg{width:100%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);padding:8px 6px}
+.dlg .gl{font-size:8px;color:#5f6368}
+.dlg .t{font-size:10px;margin:5px 0 8px}
+.dlg .t em{font-style:normal;color:#d93025}
+.dlg .bt{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:7px;font-weight:600}
+.dlg .tx{color:#1a73e8}
+.dlg .fb{background:#4285f4;color:#fff;padding:3px 4px;box-shadow:0 0 0 2px var(--gold)}
+.t2{font-size:11px;line-height:1.35}
+.scr .ln{height:4px;border-radius:2px;background:#e3e3e3;margin-top:10px;width:90%}
+.scr .ln.s{width:60%;margin-top:5px}
+.bt2{margin-top:auto;display:flex;gap:4px}
+.bt2 span{flex:1;text-align:center;font-size:9px;color:#0b57d0;border:1px solid #747775;border-radius:999px;padding:4px 0}
+.bt2 .ob{box-shadow:0 0 0 2px var(--gold)}
+[hidden]{display:none!important}
+@media (prefers-color-scheme: dark){
+.ios>div{background:#000;color:#fff}
+.ios-card{background:#1c1c1e}
+.ios-bar .xb{background:#2c2c2e}
+}
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <img src="apple-touch-icon.png" alt="">
-    <h1>Training Log</h1>
-    <p class="sub">重訓紀錄 App・第一次使用</p>
-  </header>
-
-  <!-- 從舊版的主畫面圖示打開時（全螢幕模式下裝不了描述檔） -->
-  <div class="note" id="oldIcon" hidden>
-    <p><b>你點的是舊版的圖示。</b>新版要在 Safari 裡安裝：</p>
-    <p>① 點下面的按鈕複製網址<br>② 打開 Safari 貼上，照步驟安裝<br>③ 裝好後，長按這個舊圖示 →「移除 App」。</p>
-    <button class="btn ghost" data-copy>複製這頁網址</button>
-  </div>
-
-  <!-- 在 LINE 以外的 App 內建瀏覽器打開時 -->
-  <div class="note" id="inApp" hidden>
-    <p><b>請改用 Safari 打開這一頁，</b>App 裡的瀏覽器沒辦法安裝。</p>
-    <p>點選單裡的「在 Safari 中打開」，或複製網址貼到 Safari。</p>
-    <button class="btn ghost" data-copy>複製這頁網址</button>
-  </div>
-
-  <!-- 用電腦打開時 -->
-  <div class="note" id="desktop" hidden>
-    <p><b>請用手機打開這一頁。</b>把網址傳到手機，iPhone 用 Safari、Android 用 Chrome。</p>
-    <p class="url" id="pageUrl"></p>
-  </div>
-
-  <!-- iPhone -->
-  <section id="ios">
-    <h3>iPhone 安裝</h3>
-    <ol class="steps">
-      <li>
-        <h2>下載安裝檔</h2>
-        <p>點下面的按鈕，跳出詢問時點「允許」。</p>
-        <a class="btn" href="TrainingLog.mobileconfig">下載 Training Log</a>
-      </li>
-      <li>
-        <h2>到 iPhone 的「設定」安裝</h2>
-        <p>回到手機主畫面，打開 iPhone 的「設定」，最上面會出現「已下載描述檔」，點進去 →「安裝」→ 輸入手機密碼 → 再按一次「安裝」。</p>
-      </li>
-      <li>
-        <h2>點金色圖示</h2>
-        <p>回到主畫面，點金色的 Training Log。</p>
-      </li>
-    </ol>
-    <details>
-      <summary>「描述檔」是什麼？安全嗎？</summary>
-      <p>這個描述檔只做一件事：在主畫面放一個 Training Log 圖示，點了會用全螢幕打開 App。它不會管理你的手機，也讀不到手機裡的任何資料。安裝前可以在「設定」裡先點開看內容。畫面寫「未簽署」，是因為沒有付費向 Apple 申請簽章，不影響安全。不想用了，到 iPhone 的「設定」→「一般」→「VPN 與裝置管理」就能移除。</p>
-    </details>
+ <section class="hero">
+  <img src="apple-touch-icon.png" alt="">
+  <h1>Training Log</h1>
+  <p class="tag">記重訓，看自己變強。</p>
+    <div class="chips"><span>免費</span><span>不用註冊</span><span>只有你看得到</span></div>
   </section>
 
-  <!-- Android（取代上面的 iPhone 區塊） -->
-  <section id="android" hidden>
-    <h3>Android 安裝</h3>
-    <ol class="steps">
-      <li>
-        <h2>打開 App</h2>
-        <p>用 Chrome 點下面的按鈕，登入你的 Google 帳號。</p>
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbxDWZ1124FQDlu1KshJsARIdvC5_BvFB0hkfL5W878RJ477UChN2mzhdn8EptuJ38ro/exec">打開 Training Log</a>
-      </li>
-      <li>
-        <h2>加到主畫面</h2>
-        <p>點右上角的 ⋮ →「加到主畫面」，之後從主畫面點開就好。</p>
-      </li>
-    </ol>
-  </section>
+ <div class="alert" id="oldIcon" hidden><b>這是舊版的圖示</b><p>複製網址到 Safari 重新安裝，裝好後長按這個舊圖示 →「移除 App」。</p><button class="ghost" data-copy>複製網址</button></div>
+ <div class="alert" id="inApp" hidden><b>改用 Safari 打開</b><p>App 裡的瀏覽器裝不了。</p><button class="ghost" data-copy>複製網址</button></div>
+ <div class="alert" id="desktop" hidden><b>用手機打開這一頁</b><p>iPhone 用 Safari，Android 用 Chrome。</p><button class="ghost" data-copy>複製網址</button></div>
 
-  <h3>第一次打開，照著按就好</h3>
-  <p class="lead">這是 Google 對外部工具的固定確認流程，大約 10 秒就完成。</p>
-  <table class="flow">
-    <thead><tr><th>你會看到</th><th>你要按</th></tr></thead>
-    <tbody>
-      <tr><td data-h="你會看到">小小的英文框「訓練紀錄 App (Unverified)」</td><td data-h="你要按"><b>REVIEW PERMISSIONS</b></td></tr>
-      <tr><td data-h="你會看到">選擇帳號</td><td data-h="你要按">要用來記錄的 Gmail</td></tr>
-      <tr><td data-h="你會看到">「要求存取您的 Google 帳戶」</td><td data-h="你要按"><b>繼續</b></td></tr>
-      <tr><td data-h="你會看到">畫面變白（Waiting for authorization…）</td><td data-h="你要按">等幾秒</td></tr>
-    </tbody>
-  </table>
-  <p class="after">進去後，上方那條「由 Google Apps Script 的使用者建立」可以按 × 關掉。</p>
+ <section id="ios">
+  <h2>安裝</h2>
+  <p class="lead">需要 iOS 15.4 以上，和一個 Google 帳號</p>
+  <div class="step"><span class="no">1</span><div><h3>下載</h3><p>點按鈕，再點<b>「允許」</b>。</p><a class="cta" href="TrainingLog.mobileconfig">下載 Training Log</a></div></div>
+  <div class="step"><span class="no">2</span><div><h3>到「設定」安裝</h3><p>打開<b>「設定」</b>，點最上面的<b>「已下載描述檔」</b>，按右上角的<b>「安裝」</b>，輸入手機密碼後再按一次。</p>
+   <div class="ios">
+    <div class="ios-set"><div class="ios-card acc"><span class="av"></span><span class="ln"><i></i><i class="s"></i></span><span class="cv">›</span></div><div class="ios-card hl">已下載描述檔<span class="cv">›</span></div></div>
+    <div class="ios-sheet"><div class="ios-bar"><span class="xb">✕</span><b>安裝描述檔</b><span class="ib">安裝</span></div><div class="ios-card prof"><span class="gear"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4.8v4.9M12 14.3v4.9M5.8 15.6l4.3-2.5M13.9 10.9l4.3-2.5"/></svg></span>Training Log</div></div>
+   </div></div></div>
+  <div class="step"><span class="no">3</span><div><h3>點金色圖示</h3><p>回到主畫面就能開始。</p></div></div>
+ </section>
 
-  <h3>權限與安全</h3>
-  <details>
-    <summary>「Unverified」是什麼意思？</summary>
-    <p>代表這個 App 沒有送 Google 做正式審查。正式審查是給公開上架、大量使用者的 App；這是朋友之間分享的個人工具，所以沒有送審。這不代表 App 有問題，只是 Google 提醒你：「這不是我們審查過的。」</p>
-  </details>
-  <details>
-    <summary>App 拿到什麼權限？</summary>
-    <p>只有一項：存取「這個 App 自己建立的檔案」，實際上就是你雲端硬碟裡一份叫「訓練紀錄」的試算表。</p>
-  </details>
-  <details>
-    <summary>App 不能做什麼？</summary>
-    <p>看不到你雲端硬碟裡的其他檔案，碰不到 Gmail、聯絡人、相簿、行事曆，也不能把資料傳到外部網站，因為它沒有對外連線的權限。</p>
-  </details>
-  <details>
-    <summary>誰看得到我的紀錄？</summary>
-    <p>只有你。試算表存在你自己的雲端硬碟，沒有分享給任何人，開發者也打不開。App 是用你的身分執行，存取的是你自己的檔案。開發者只看得到使用人數、有沒有出錯這類統計，看不到內容。</p>
-  </details>
-  <details>
-    <summary>App 更新後，會不會偷偷多拿權限？</summary>
-    <p>不會。只要 App 需要任何新權限，Google 都會重新跳出確認畫面，你同意了才算數。</p>
-  </details>
-  <details>
-    <summary>不想用了怎麼辦？</summary>
-    <ul>
-      <li>收回權限：Google 帳號 →「安全性」→「第三方應用程式和服務」→「訓練紀錄 App」→ 移除存取權</li>
-      <li>刪除資料：直接刪掉雲端硬碟裡的「訓練紀錄」試算表</li>
-      <li>移除圖示：iPhone 的「設定」→「一般」→「VPN 與裝置管理」→ 移除 Training Log</li>
-    </ul>
-  </details>
+ <section id="android" hidden>
+  <h2>安裝</h2>
+  <p class="lead">需要 Chrome，和一個 Google 帳號</p>
+  <div class="step"><span class="no">1</span><div><h3>打開 App</h3><p>用 Chrome 點按鈕，登入 Google 帳號。</p><a class="cta" href="https://script.google.com/macros/s/AKfycbxDWZ1124FQDlu1KshJsARIdvC5_BvFB0hkfL5W878RJ477UChN2mzhdn8EptuJ38ro/exec">打開 Training Log</a></div></div>
+  <div class="step"><span class="no">2</span><div><h3>加到主畫面</h3><p>點右上角 <b>⋮</b> →<b>「加到主畫面」</b>。</p></div></div>
+ </section>
 
-  <h3>常見問題</h3>
-  <details>
-    <summary>點了下載卻沒反應？</summary>
-    <p>請確認是用 Safari 打開這一頁，不是 LINE、IG 裡的瀏覽器，再點一次。</p>
-  </details>
-  <details>
-    <summary>一直空白或轉圈？</summary>
-    <p>把 App 從下往上滑掉，再點一次金色圖示。還是不行的話，截圖傳給分享給你的朋友。</p>
-  </details>
-  <details>
-    <summary>要用哪個 Google 帳號？</summary>
-    <p>建議用個人的 Gmail，學校或公司的帳號可能會被管理員擋下來。</p>
-  </details>
-  <details>
-    <summary>換手機或重裝，紀錄會不見嗎？</summary>
-    <p>不會。紀錄存在你的雲端硬碟，用同一個 Google 帳號登入就都回來了。</p>
-  </details>
+ <h2>第一次打開</h2>
+ <p class="lead">Google 會先確認一次，照這樣按。</p>
+ 
+ <div class="gflow">
+  <div class="gs"><div class="scr"><div class="dlg"><div class="gl">Google Apps Script</div><div class="t">訓練紀錄 App <em>(Unverified)</em></div><div class="bt"><span class="tx">CANCEL</span><span class="fb">REVIEW PERMISSIONS</span></div></div></div><p><i>1</i>按 <b>REVIEW PERMISSIONS</b></p></div>
+  <div class="gs"><div class="scr wh"><div class="t2">「訓練紀錄 App」要求存取您的 Google 帳戶</div><div class="ln"></div><div class="ln s"></div><div class="bt2"><span>取消</span><span class="ob">繼續</span></div></div><p><i>2</i>按 <b>繼續</b></p></div>
+ </div>
+
+ <h2>可以做什麼</h2>
+ <div class="feat">
+  <div><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><h3>點一下就記好</h3><p>照上次的重量次數帶入。</p></div>
+  <div><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/></svg><h3>看見進步</h3><p>進步曲線、破紀錄。</p></div>
+  <div><svg viewBox="0 0 24 24"><rect x="4" y="11" width="3" height="8"/><rect x="10.5" y="7" width="3" height="12"/><rect x="17" y="4" width="3" height="15"/></svg><h3>訓練量趨勢</h3><p>每個部位每週幾組。</p></div>
+  <div><svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 01-8 0V4zM6 5H4a3 3 0 003 4M18 5h2a3 3 0 01-3 4M12 12v4M8 20h8"/></svg><h3>每週報告</h3><p>每週一回顧上週。</p></div>
+ </div>
+
+ <h2>你的資料</h2>
+ <div class="safe">
+  <div class="s"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg><div><b>只有你看得到</b><span>存在你自己的雲端硬碟，開發者也打不開。</span></div></div>
+  <div class="s"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><div><b>只拿一個權限</b><span>只碰 App 自己建立的試算表，要新權限會再問你。</span></div></div><!-- 錯誤回報上線後加回：出錯時會通知開發者／只送錯誤訊息和帳號，不含訓練內容。 -->
+ </div>
+ <h2>常見問題</h2>
+ <details><summary>按了下載沒反應？</summary><p>確認是用 Safari 打開，不是 LINE、IG 裡的瀏覽器。</p></details>
+ <details><summary>按了繼續，一直是白的？</summary><p>超過 10 秒還是白的，把 App 滑掉再打開。</p></details>
+ <details><summary>要用哪個 Google 帳號？</summary><p>用個人 Gmail，學校、公司的帳號可能被擋。</p></details>
+ <details><summary>換手機，紀錄會不見嗎？</summary><p>不會，同一個 Google 帳號登入就都在。</p></details>
+ <details><summary>描述檔寫「未簽署」，安全嗎？</summary><p>安全。它只在主畫面放一個圖示，讀不到手機裡的資料。「未簽署」是因為沒有付費向 Apple 申請簽章。</p></details>
+ <details><summary>紅字「Unverified」是什麼？</summary><p>代表沒有送 Google 審查。這是朋友間分享的工具，不是公開上架的 App，所以沒送審。</p></details>
+ <details><summary>為什麼沒有隱私權政策？</summary><p>要送 Google 審查的 App 才需要附。紀錄只存在你自己的雲端硬碟，開發者看不到你的訓練內容。</p></details>
+ <details><summary>不想用了怎麼辦？</summary><ul><li>收回權限：Google 帳戶 →「安全性」→「第三方應用程式和服務」→「訓練紀錄 App」→ 移除存取權</li><li>刪除資料：刪掉雲端硬碟裡的「訓練紀錄」試算表</li><li>移除圖示：「設定」→「一般」→「VPN 與裝置管理」→ 移除 Training Log</li></ul></details>
+
+ <footer>Crafted by <i>Hau</i></footer>
 </main>
 
 <script>
@@ -217,7 +229,6 @@
     var isAndroid = /Android/.test(ua);
     var inApp = /FBAN|FBAV|Instagram|MicroMessenger|Line\/|Messenger|Threads/.test(ua);
     var pageUrl = location.origin + location.pathname;
-
     if (isAndroid) {
       document.getElementById('ios').hidden = true;
       document.getElementById('android').hidden = false;
@@ -225,11 +236,7 @@
     var standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
     if (standalone && isIOS) document.getElementById('oldIcon').hidden = false;
     else if (inApp && isIOS) document.getElementById('inApp').hidden = false;
-    if (!isIOS && !isAndroid) {
-      document.getElementById('desktop').hidden = false;
-      document.getElementById('pageUrl').textContent = pageUrl;
-    }
-
+    if (!isIOS && !isAndroid) document.getElementById('desktop').hidden = false;
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (copyBtn) {
       copyBtn.addEventListener('click', function () {
         var done = function () { copyBtn.textContent = '已複製，請貼到 Safari'; };
